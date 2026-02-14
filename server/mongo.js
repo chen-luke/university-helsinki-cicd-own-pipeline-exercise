@@ -36,12 +36,11 @@ if (process.argv.length === 5) {
     name: name,
     number: number,
   })
-  phonebookEntry.save().then((result) => {
+  phonebookEntry.save().then(() => {
     console.log(`added ${name} number ${number} to phonebook`)
     mongoose.connection.close()
   })
 } else if (process.argv.length === 3) {
-  const phonebookEntries = []
   Phonebook.find({}).then((result) => {
     console.log('phonebook:')
     result.forEach((entry) => {
